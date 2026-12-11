@@ -83,25 +83,6 @@ SHIM_PUBLIC size_t __strxfrm_l(char *restrict dest, const char *restrict src, si
     return strxfrm_l(dest, src, n, loc);
 }
 
-// TODO: move to wchar.c
-SHIM_PUBLIC int __wcscoll_l(const wchar_t *l, const wchar_t *r, locale_t loc)
-{
-    (void)loc;
-    return wcscmp(l, r);
-}
-
-SHIM_PUBLIC size_t __wcsftime_l(wchar_t *restrict wcs, size_t n, const wchar_t *restrict f, const struct tm *restrict tm, locale_t loc)
-{
-    (void)loc;
-    return wcsftime(wcs, n, f, tm);
-}
-
-SHIM_PUBLIC size_t __wcsxfrm_l(wchar_t *restrict dest, const wchar_t *restrict src, size_t n, locale_t loc)
-{
-    (void)loc;
-    return wcsxfrm(dest, src, n);
-}
-
 // was genuinely easier to steal the impl
 SHIM_PUBLIC int __isoc23_fscanf(FILE *fp, const char *fmt, ...)
 {
