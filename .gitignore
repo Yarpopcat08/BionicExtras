@@ -45,6 +45,7 @@
 [Bb]uild/
 [Bb]uild-*/
 cmake-build-*/
+cmake-build-debug/
 
 # CMake generated files
 CMakeFiles/
