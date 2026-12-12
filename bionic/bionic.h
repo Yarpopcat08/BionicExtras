@@ -2,5 +2,11 @@
 #define BIONICEXTRAS_BIONIC_H
 #include <stdio.h>
 #include <stdint.h>
+#include <string.h>
+#include <stdlib.h>
+#include <ctype.h>
+#include <wctype.h>
+#include <wchar.h>
+#include <errno.h>
 #include "../main_header.h"
 #endif //BIONICEXTRAS_BIONIC_H

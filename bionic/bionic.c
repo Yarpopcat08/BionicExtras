@@ -1,12 +1,6 @@
-#include <ctype.h>
-#include <errno.h>
 #include <limits.h>
 #include <locale.h>
 #include <setjmp.h>
-#include <stdlib.h>
-#include <string.h>
-#include <wchar.h>
-#include <wctype.h>
 #include <stdarg.h>
 #include <sys/auxv.h>
 #include <time.h>
