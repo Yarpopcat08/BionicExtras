@@ -82,6 +82,11 @@ SHIM_PUBLIC char* get_current_dir_name(void)
     return getcwd(NULL, 0);
 }
 
+SHIM_PUBLIC char *canonicalize_file_name(const char *path)
+{
+    return realpath(path, NULL);
+}
+
 SHIM_PUBLIC int *__errno_location(void) {
     return __errno();
 }
