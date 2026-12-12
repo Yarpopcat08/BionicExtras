@@ -77,7 +77,7 @@ SHIM_PUBLIC size_t __strxfrm_l(char *restrict dest, const char *restrict src, si
     return strxfrm_l(dest, src, n, loc);
 }
 
-SHIM_PUBLIC char* get_current_dir_name(void)
+SHIM_PUBLIC char *get_current_dir_name(void)
 {
     return getcwd(NULL, 0);
 }
