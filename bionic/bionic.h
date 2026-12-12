@@ -7,6 +7,7 @@
 #include <ctype.h>
 #include <wctype.h>
 #include <wchar.h>
+#include <unistd.h>
 #include <errno.h>
 #include "../main_header.h"
 #endif //BIONICEXTRAS_BIONIC_H
