@@ -54,7 +54,8 @@ set(BIONIC_SOURCES
     bionic/bionic.c
     bionic/dl_find_object.c
     bionic/locale.c
-        bionic/wchar.c
+    bionic/wchar.c
+    bionic/isoc23_stuff.c
 )
 
 set(PTHREAD_SOURCES
