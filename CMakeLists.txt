@@ -136,7 +136,8 @@ set(BIONIC_EXTRAS_COLD_SOURCES
     bionic/__xpg_basename.c
     bionic/__xpg_strerror_r.c
     bionic/locale.c
-        bionic/wchar.c
+    bionic/wchar.c
+    bionic/gnu_get_libc_version.c
 )
 
 set_source_files_properties(${BIONIC_EXTRAS_HOT_SOURCES} PROPERTIES
