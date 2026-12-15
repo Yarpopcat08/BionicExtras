@@ -74,6 +74,7 @@ set(BIONIC_SOURCES
         glibc/locale.c
         glibc/wchar.c
         glibc/isoc23_stuff.c
+        glibc/gnu_get_libc_version.c
 )
 
 set(PTHREAD_SOURCES
