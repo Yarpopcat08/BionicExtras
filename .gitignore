@@ -3,6 +3,8 @@
 
 # IDEs
 /.idea/
+/.vscode/
+/.vscode-oss/
 
 # Compiled Object files
 *.slo
@@ -69,4 +71,5 @@ vcpkg_installed/
 
 # test output & cache
 Testing/
-.cache/
+/.cache/
+/.serena
