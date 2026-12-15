@@ -47,15 +47,15 @@ else()
 endif()
 
 set(BIONIC_SOURCES
-    bionic/__ctype_b_loc.c
-    bionic/__ctype_tolower_loc.c
-    bionic/__xpg_basename.c
-    bionic/__xpg_strerror_r.c
-    bionic/bionic.c
-    bionic/dl_find_object.c
-    bionic/locale.c
-    bionic/wchar.c
-    bionic/isoc23_stuff.c
+        glibc/__ctype_b_loc.c
+        glibc/__ctype_tolower_loc.c
+        glibc/__xpg_basename.c
+        glibc/__xpg_strerror_r.c
+        glibc/bionic.c
+        glibc/dl_find_object.c
+        glibc/locale.c
+        glibc/wchar.c
+        glibc/isoc23_stuff.c
 )
 
 set(PTHREAD_SOURCES
@@ -116,8 +116,8 @@ target_compile_options(bionicextras PRIVATE
 
 # Hot paths: inlining and branch layout matter more than a few hundred bytes.
 set(BIONIC_EXTRAS_HOT_SOURCES
-    bionic/bionic.c
-    bionic/dl_find_object.c
+        glibc/bionic.c
+        glibc/dl_find_object.c
     pthread/pthread_cancel.c
     pthread/pthread_setcancelstate.c
     pthread/pthread_setcanceltype.c
@@ -131,13 +131,13 @@ set(BIONIC_EXTRAS_COLD_SOURCES
     main.c
     libresolv/libresolv.c
     libintl-lite/libintl.cpp
-    bionic/__ctype_b_loc.c
-    bionic/__ctype_tolower_loc.c
-    bionic/__xpg_basename.c
-    bionic/__xpg_strerror_r.c
-    bionic/locale.c
-    bionic/wchar.c
-    bionic/gnu_get_libc_version.c
+        glibc/__ctype_b_loc.c
+        glibc/__ctype_tolower_loc.c
+        glibc/__xpg_basename.c
+        glibc/__xpg_strerror_r.c
+        glibc/locale.c
+        glibc/wchar.c
+        glibc/gnu_get_libc_version.c
 )
 
 set_source_files_properties(${BIONIC_EXTRAS_HOT_SOURCES} PROPERTIES
