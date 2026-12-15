@@ -18,6 +18,24 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+# -Oz is not supported by every compiler; fall back to -Os when it is rejected.
+include(CheckCompilerFlag)
+
+check_compiler_flag(C "-Oz" BIONIC_EXTRAS_C_SUPPORTS_OZ)
+check_compiler_flag(CXX "-Oz" BIONIC_EXTRAS_CXX_SUPPORTS_OZ)
+
+if(BIONIC_EXTRAS_C_SUPPORTS_OZ)
+    set(BIONIC_EXTRAS_C_COLD_OPT "-Oz")
+else()
+    set(BIONIC_EXTRAS_C_COLD_OPT "-Os")
+endif()
+
+if(BIONIC_EXTRAS_CXX_SUPPORTS_OZ)
+    set(BIONIC_EXTRAS_CXX_COLD_OPT "-Oz")
+else()
+    set(BIONIC_EXTRAS_CXX_COLD_OPT "-Os")
+endif()
+
 # Map the Android ABI (or the host processor) to the ucontext implementation.
 if(ANDROID)
     if(ANDROID_ABI STREQUAL "arm64-v8a")
@@ -126,11 +144,10 @@ set(BIONIC_EXTRAS_HOT_SOURCES
     ucontext/arch/${BIONIC_EXTRAS_ARCH}/makecontext.c
 )
 
-# Cold or data-dominated code: prioritize size.
+# Cold or data-dominated C code: prioritize size.
 set(BIONIC_EXTRAS_COLD_SOURCES
     main.c
     libresolv/libresolv.c
-    libintl-lite/libintl.cpp
         glibc/__ctype_b_loc.c
         glibc/__ctype_tolower_loc.c
         glibc/__xpg_basename.c
@@ -145,12 +162,12 @@ set_source_files_properties(${BIONIC_EXTRAS_HOT_SOURCES} PROPERTIES
 )
 
 set_source_files_properties(${BIONIC_EXTRAS_COLD_SOURCES} PROPERTIES
-    COMPILE_OPTIONS "$<$<CONFIG:Release>:-Oz>"
+    COMPILE_OPTIONS "$<$<CONFIG:Release>:${BIONIC_EXTRAS_C_COLD_OPT}>"
 )
 
 # libintl-lite is third-party and has a couple of intentionally unused params.
 set_source_files_properties(libintl-lite/libintl.cpp PROPERTIES
-    COMPILE_OPTIONS "$<$<CONFIG:Release>:-Oz>;-Wno-unused-parameter"
+    COMPILE_OPTIONS "$<$<CONFIG:Release>:${BIONIC_EXTRAS_CXX_COLD_OPT}>;-Wno-unused-parameter"
 )
 
 # The trampoline depends on register allocation details; keep it optimized even
